@@ -1,5 +1,10 @@
 # erdos-unit-distance-comparator
 
+> **Status: complete.** This is a finished verification artifact for
+> [erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance). It is
+> verified on **Lean v4.32.2 / Mathlib v4.32.2**, pinned to the same library
+> commit, and is frozen there: it does not track new Lean releases.
+
 Independent verification, via
 [leanprover/comparator](https://github.com/leanprover/comparator), that
 the [ErdosUnitDistance](https://github.com/kim-em/erdos-unit-distance)
