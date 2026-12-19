@@ -16,12 +16,12 @@ jobs:
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Cache comparator toolchain
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/erdos-comparator
-          key: comparator-${{ hashFiles('lean-toolchain') }}
+      - name: Install bubblewrap for lake comparator's sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor,
+        # which `bwrap` needs for the sandbox; the runner is disposable.
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run comparator
-        env:
-          LANDRUN_LOG_LEVEL: debug
         run: ./verify.sh

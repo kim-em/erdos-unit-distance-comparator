@@ -1,12 +1,13 @@
 # erdos-unit-distance-comparator
 
 > **Status: complete.** This is a finished verification artifact for
-> [erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance). It is
-> verified on **Lean v4.32.2 / Mathlib v4.32.2**, pinned to the same library
-> commit, and is frozen there: it does not track new Lean releases.
+> [erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), pinned
+> to a library commit on the same Lean toolchain and re-pinned whenever the
+> library moves; see [Lean toolchain](#lean-toolchain) below.
 
-Independent verification, via
-[leanprover/comparator](https://github.com/leanprover/comparator), that
+Independent verification, via `lake comparator` (the comparator that ships
+with the Lean toolchain; it superseded
+[leanprover/comparator](https://github.com/leanprover/comparator)), that
 the [ErdosUnitDistance](https://github.com/kim-em/erdos-unit-distance)
 library really proves:
 
@@ -26,8 +27,8 @@ having to read or trust any of the proof code.
 
 `Solution.lean` bridges the challenge statement to the library's theorem
 by definitional equality; comparator rebuilds both modules in a sandbox,
-exports them with `lean4export`, compares the statements, checks the
-axioms, and replays the proof through the Lean kernel.
+exports them with the toolchain's `leanexport`, compares the statements,
+checks the axioms, and replays the proof through the Lean kernel.
 
 ## Run it
 
@@ -35,9 +36,11 @@ axioms, and replays the proof through the Lean kernel.
 ./verify.sh
 ```
 
-(Linux; downloads comparator, lean4export and landrun pinned to this
-project's toolchain, fetches the Mathlib cache, and runs the check.
-Expected final output: `Your solution is okay!`)
+(Linux; needs [bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`)
+on `PATH` for the sandbox. It fetches the Mathlib cache and runs
+`lake comparator --config comparator.json`, which exits 0 when the solution
+is accepted. On Ubuntu 24.04, unprivileged user namespaces must be allowed:
+`sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`.)
 
 The same script runs in CI on every push — see the badge/workflow under
 `.github/workflows/comparator.yml`.
@@ -55,8 +58,10 @@ So an improvement to how Palomar draws one reaches a reader through a new
 version rather than by rewriting an old record, and a new version needs a
 commit that has not been registered.
 
-## Note for NixOS users
+## Lean toolchain
 
-landrun needs the Nix store mounted read-only in its sandbox; wrap it as
-`landrun --rox /nix/store "$@"` and put that wrapper first in `PATH`
-before running `./verify.sh`.
+This repository follows
+[erdos-unit-distance](https://github.com/kim-em/erdos-unit-distance), which tracks
+stable Lean releases: each bump there is followed by one here that moves
+[`lean-toolchain`](lean-toolchain) and the library pin together. It is kept current by
+an AI agent, see [kim-em/toolchain-bumps](https://github.com/kim-em/toolchain-bumps).

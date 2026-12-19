@@ -4,7 +4,7 @@ defaultTargets = ["Challenge", "Solution"]
 [[require]]
 name = "ErdosUnitDistance"
 git = "https://github.com/kim-em/erdos-unit-distance.git"
-rev = "cd25be5865a60b879fd609b5a53fc828ed45dafb"
+rev = "e2f8c64f614f23b385cf220164a66bd854005b79"
 
 [[lean_lib]]
 name = "Challenge"
